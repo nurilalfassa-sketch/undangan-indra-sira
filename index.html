@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan Indra & Sira</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(180deg, #ffffff, #f9f5ef);
+      color: #3a3a3a;
+      text-align: center;
+    }
+    .container {
+      padding: 40px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #bfa46f;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6d8b8;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .date {
+      font-size: 20px;
+      font-weight: bold;
+      color: #bfa46f;
+      margin: 15px 0;
+    }
+    .time {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+    .countdown {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #6d5c3d;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Undangan Pernikahan</h2>
+    <h1>Indra & Sira</h1>
+
+    <div class="card">
+      <p>Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri resepsi pernikahan kami.</p>
+
+      <div class="date">Minggu, 4 Januari 2026</div>
+      <div class="time">Pukul 14.00 WIB – Selesai</div>
+
+      <div id="countdown" class="countdown"></div>
+    </div>
+
+    <footer>
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+    </footer>
+  </div>
+
+  <script>
+    const targetDate = new Date("2026-01-04T14:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        countdownEl.innerHTML = "Hari Bahagia Telah Tiba 🤍";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML =
+        `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+    }, 1000);
+  </script>
+</body>
+</html>
